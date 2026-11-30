@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trazo: el cuaderno que se borra y se guarda en tu móvil</title>
+  <meta name="description" content="Cuaderno reutilizable con tinta borrable y app que digitaliza tus páginas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    // Tema inicial: preferencia guardada o del sistema
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./dist/styles.css" />
+  <script src="./src/theme.js" defer></script>
+</head>
+<body>
+
+  <!-- Cabecera: flex -->
+  <header class="wrap flex items-center justify-between gap-4 py-5">
+    <a href="#" class="font-display text-2xl font-extrabold tracking-tight">Trazo</a>
+    <nav aria-label="Principal" class="hidden items-center gap-8 text-sm font-medium text-ink-soft md:flex dark:text-mist">
+      <a href="#ventajas" class="hover:text-ultra dark:hover:text-coral">Ventajas</a>
+      <a href="#como-funciona" class="hover:text-ultra dark:hover:text-coral">Cómo funciona</a>
+      <a href="#reserva" class="hover:text-ultra dark:hover:text-coral">Reservar</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro"
+        class="grid size-10 place-items-center rounded-full border border-ink/20 hover:bg-chalk dark:border-mist/30 dark:hover:bg-night-2">
+        <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="#reserva" class="hidden rounded-full bg-ultra px-5 py-2.5 text-sm font-bold text-white hover:bg-ultra-deep sm:inline-block dark:bg-coral dark:text-night dark:hover:bg-white">Reservar el mío</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: grid 12 columnas en escritorio, una columna en móvil -->
+    <section class="wrap grid items-center gap-12 py-section md:py-section-lg lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h1 class="animate-rise font-display text-display font-extrabold text-balance motion-reduce:animate-none">
+          Escribe hoy. Bórralo mañana. Consérvalo siempre.
+        </h1>
+        <p class="mt-6 max-w-xl animate-rise text-lg leading-relaxed text-ink-soft [animation-delay:150ms] motion-reduce:animate-none dark:text-mist">
+          Trazo es un cuaderno de papel de piedra con tinta que se borra con un paño. Haz una foto con la app y cada página queda guardada, ordenada y con texto buscable.
+        </p>
+        <div class="mt-8 flex animate-rise flex-col gap-3 [animation-delay:300ms] sm:flex-row motion-reduce:animate-none">
+          <a href="#reserva" class="rounded-full bg-ultra px-7 py-3.5 text-center font-bold text-white hover:bg-ultra-deep dark:bg-coral dark:text-night dark:hover:bg-white">Reservar el mío</a>
+          <a href="#como-funciona" class="rounded-full border-2 border-ink px-7 py-3.5 text-center font-bold hover:bg-ink hover:text-paper dark:border-chalk dark:hover:bg-chalk dark:hover:text-night">Ver cómo funciona</a>
+        </div>
+        <p class="mt-6 text-sm text-ink-soft dark:text-mist">Más de 12.000 páginas digitalizadas en la beta. Envío gratis a España.</p>
+      </div>
+
+      <!-- Cuaderno: capas apiladas con grid (sin position absolute) -->
+      <div class="grid max-w-md justify-self-center p-4 lg:col-span-5 lg:justify-self-end" aria-hidden="true">
+        <div class="col-start-1 row-start-1 rotate-6 rounded-sheet bg-ultra dark:bg-ultra-deep"></div>
+        <div class="col-start-1 row-start-1 grid -rotate-2 rounded-sheet bg-white p-6 shadow-xl shadow-ultra/20 sm:p-8 dark:bg-night-2 dark:shadow-black/40
+                    bg-[radial-gradient(circle,rgb(42_47_255/.22)_1px,transparent_1px)] bg-size-[22px_22px] dark:bg-[radial-gradient(circle,rgb(174_178_224/.2)_1px,transparent_1px)]">
+          <p class="font-display text-xl font-extrabold">Reunión del martes</p>
+          <svg viewBox="0 0 300 160" class="mt-4 w-full text-ultra dark:text-coral" fill="none">
+            <path pathLength="1" d="M8 120 C 40 20, 70 20, 90 90 S 140 150, 170 70 S 230 10, 292 60"
+              stroke="currentColor" stroke-width="7" stroke-linecap="round"
+              class="animate-draw [stroke-dasharray:1] [stroke-dashoffset:1] motion-reduce:animate-none motion-reduce:[stroke-dashoffset:0]" />
+          </svg>
+          <p class="mt-4 text-sm text-ink-soft dark:text-mist">Guardado en la nube · hace 3 segundos</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ventajas: grid con título fijo y lista a la derecha -->
+    <section id="ventajas" class="bg-chalk py-section md:py-section-lg dark:bg-night-2">
+      <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <h2 class="font-display text-4xl font-extrabold tracking-tight text-balance md:text-5xl lg:col-span-4 lg:sticky lg:top-8 lg:self-start">
+          Un cuaderno, miles de páginas
+        </h2>
+        <dl class="divide-y divide-ink/15 lg:col-span-8 dark:divide-mist/20">
+          <div class="grid gap-2 py-6 first:pt-0 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <dt class="font-display text-xl font-extrabold">Se borra con un paño</dt>
+            <dd class="max-w-prose text-ink-soft dark:text-mist">La tinta de Trazo desaparece en segundos y deja el papel como nuevo. Un solo cuaderno te dura años.</dd>
+          </div>
+          <div class="grid gap-2 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <dt class="font-display text-xl font-extrabold">Escanea en un toque</dt>
+            <dd class="max-w-prose text-ink-soft dark:text-mist">Apunta con el móvil y la app recorta, endereza y limpia la página. Funciona sin conexión.</dd>
+          </div>
+          <div class="grid gap-2 py-6 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <dt class="font-display text-xl font-extrabold">Busca en tu letra</dt>
+            <dd class="max-w-prose text-ink-soft dark:text-mist">Encuentra «presupuesto de marzo» entre todas tus notas, aunque las hayas escrito con prisa.</dd>
+          </div>
+          <div class="grid gap-2 py-6 last:pb-0 sm:grid-cols-[13rem_1fr] sm:gap-8">
+            <dt class="font-display text-xl font-extrabold">Papel que no es papel</dt>
+            <dd class="max-w-prose text-ink-soft dark:text-mist">Fabricado con piedra caliza reciclada: sin árboles, sin agua en el proceso y resistente a los derrames.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Cómo funciona: secuencia real (1-2-3) -->
+    <section id="como-funciona" class="wrap py-section md:py-section-lg">
+      <h2 class="max-w-2xl font-display text-4xl font-extrabold tracking-tight text-balance md:text-5xl">Tres gestos y tu página está a salvo</h2>
+      <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        <li class="flex gap-5 md:flex-col">
+          <span class="grid size-12 shrink-0 place-items-center rounded-chip bg-ultra font-display text-xl font-extrabold text-white dark:bg-coral dark:text-night">1</span>
+          <div><h3 class="font-display text-xl font-extrabold">Escribe</h3><p class="mt-2 text-ink-soft dark:text-mist">Usa el bolígrafo Trazo como cualquier otro. Tacho, subrayo, dibujo.</p></div>
+        </li>
+        <li class="flex gap-5 md:flex-col">
+          <span class="grid size-12 shrink-0 place-items-center rounded-chip bg-ultra font-display text-xl font-extrabold text-white dark:bg-coral dark:text-night">2</span>
+          <div><h3 class="font-display text-xl font-extrabold">Escanea</h3><p class="mt-2 text-ink-soft dark:text-mist">Haz una foto desde la app. La página se guarda y se indexa sola.</p></div>
+        </li>
+        <li class="flex gap-5 md:flex-col">
+          <span class="grid size-12 shrink-0 place-items-center rounded-chip bg-ultra font-display text-xl font-extrabold text-white dark:bg-coral dark:text-night">3</span>
+          <div><h3 class="font-display text-xl font-extrabold">Borra</h3><p class="mt-2 text-ink-soft dark:text-mist">Pasa el paño y la página queda en blanco, lista para la siguiente idea.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Reserva: banda a sangre -->
+    <section id="reserva" class="bg-ultra py-section text-white md:py-section-lg dark:bg-ultra-deep">
+      <div class="wrap grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 class="font-display text-4xl font-extrabold tracking-tight text-balance md:text-5xl">Reserva tu Trazo por 39 €</h2>
+          <p class="mt-4 max-w-md text-chalk">Cuaderno A5, bolígrafo y paño. Primeras entregas en enero. Pagas al confirmar el envío.</p>
+        </div>
+        <form class="flex flex-col gap-3 sm:flex-row" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Reserva guardada';">
+          <label for="email" class="sr-only">Correo electrónico</label>
+          <input id="email" type="email" required placeholder="tu@correo.com"
+            class="min-w-0 flex-1 rounded-full bg-white px-6 py-3.5 text-ink placeholder:text-ink-soft focus-visible:outline-coral" />
+          <button type="submit" class="rounded-full bg-coral px-7 py-3.5 font-bold text-night hover:bg-white">Reservar el mío</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap flex flex-col gap-4 py-10 text-sm text-ink-soft sm:flex-row sm:items-center sm:justify-between dark:text-mist">
+    <p class="font-display text-lg font-extrabold text-ink dark:text-chalk">Trazo</p>
+    <p>Producto ficticio creado para una práctica de Tailwind CSS v4.</p>
+  </footer>
+
+</body>
+</html>
