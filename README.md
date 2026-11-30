@@ -37,7 +37,7 @@ package.json
 
 ## Declaración de uso de IA
 
-He usado Claude (Anthropic) como ayuda para generar el código base de esta práctica (HTML, configuración de Tailwind y README). Después lo he revisado, lo he probado en 360, 768 y 1280 px y en los dos temas, y puedo explicar cada decisión.
+He usado Claude (Anthropic) como ayuda para generar el código base de esta práctica. Después lo he revisado, lo he probado en 360, 768 y 1280 px y en los dos temas, y puedo explicar cada decisión.
 
 Tres decisiones, cada una con su alternativa descartada
 
