@@ -9,16 +9,6 @@ Práctica de maquetación con **Tailwind CSS v4 (configuración CSS-first)**.
 - HTML semántico + JavaScript mínimo (solo el botón de tema)
 - Tipografías: Bricolage Grotesque y DM Sans (Google Fonts)
 
-## Cómo ejecutarlo
-
-```bash
-npm install
-npm run build   # genera dist/styles.css
-npm run dev     # modo watch mientras editas
-```
-
-Después abre `index.html` en el navegador.
-
 ## Estructura
 
 ```
@@ -49,6 +39,3 @@ package.json
 
 He usado **Claude (Anthropic)** para generar el código base de esta práctica (HTML, configuración de Tailwind y README). Después lo he revisado, probado en 360, 768 y 1280 px y en ambos temas, y puedo explicar cada decisión.
 
-## Autoría
-
-Autor: _tu nombre_ · Producto, marca y datos ficticios.
