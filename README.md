@@ -37,5 +37,21 @@ package.json
 
 ## Declaración de uso de IA
 
-He usado **Claude (Anthropic)** para generar el código base de esta práctica (HTML, configuración de Tailwind y README). Después lo he revisado, probado en 360, 768 y 1280 px y en ambos temas, y puedo explicar cada decisión.
+He usado Claude (Anthropic) como ayuda para generar el código base de esta práctica (HTML, configuración de Tailwind y README). Después lo he revisado, lo he probado en 360, 768 y 1280 px y en los dos temas, y puedo explicar cada decisión.
 
+Tres decisiones, cada una con su alternativa descartada
+
+1. Identidad visual propia: azul ultramar y coral, Bricolage Grotesque y una sola animación (la línea de bolígrafo que se dibuja al cargar).
+
+Alternativa descartada: fondo crema, tipografía serif y acento terracota, con una animación de entrada en cada sección.
+Por qué: es la combinación más repetida en landings generadas y no tiene relación con un cuaderno con tinta. Además, animar todas las secciones resta peso al único movimiento que importa.
+
+2. Capas del cuaderno apiladas con Grid (col-start-1 row-start-1).
+
+Alternativa descartada: contenedor relative con las capas en position: absolute y desplazamientos manuales.
+Por qué: con absolute el contenedor pierde altura, hay que fijar medidas a mano y se rompe al cambiar el ancho. Con Grid el layout sigue el flujo del documento y se adapta solo.
+
+3. Modo oscuro por clase con @custom-variant dark, y acento coral en oscuro.
+
+Alternativa descartada: modo oscuro solo con la media query prefers-color-scheme, manteniendo el ultramar como acento en ambos temas.
+Por qué: con la media query la persona no puede cambiar de tema con un botón. Y el ultramar sobre fondo noche tiene poco contraste, así que en oscuro uso coral.
